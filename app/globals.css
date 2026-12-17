@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Light Mode — Archival Warm Paper, Crisp Ink, Bronze & Teal (WCAG AA) */
+  --bg-canvas: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #EFECE4;
+  --bg-drawer-glass: rgba(255, 255, 255, 0.92);
+  --bg-backdrop: rgba(20, 24, 31, 0.36);
+
+  --border-subtle: #DCD6CA;
+  --border-strong: #B9B1A2;
+
+  --ink-primary: #14181F;
+  --ink-secondary: #4B5563;
+  --ink-muted: #5C6573;
+
+  --accent-primary: #8C672A;
+  --accent-primary-ink: #7A5820;
+  --accent-on: #FFFFFF;
+  --accent-secondary: #2F6865;
+  --accent-secondary-on: #FFFFFF;
+
+  --status-danger: #B42318;
+  --status-danger-bg: rgba(180, 35, 24, 0.08);
+  --status-danger-border: rgba(180, 35, 24, 0.34);
+  --status-success: #1E6B47;
+  --status-success-bg: rgba(30, 107, 71, 0.08);
+  --status-warning: #9A5512;
+  --status-warning-bg: rgba(154, 85, 18, 0.09);
+
+  /* Graph Visualization Tokens */
+  --graph-canvas: #FFFFFF;
+  --graph-edge: #7A7368;
+  --graph-edge-arrow: #7A7368;
+  --graph-label: #14181F;
+  --graph-label-halo: #FFFFFF;
+  --graph-halo: #8C672A;
+  --graph-paradox-ring: #9A5512;
+  --graph-provisional: #5C6573;
+  --mark-bg: rgba(140, 103, 42, 0.2);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark Mode — Abyssal Smoky Gunmetal, Elevated Slate, Brass & Steel Cyan (WCAG AA) */
+  --bg-canvas: #090C12;
+  --bg-surface: #10151F;
+  --bg-surface-hover: #161D2B;
+  --bg-drawer-glass: rgba(16, 21, 31, 0.9);
+  --bg-backdrop: rgba(5, 7, 11, 0.68);
+
+  --border-subtle: #232B3A;
+  --border-strong: #374357;
+
+  --ink-primary: #E8EDF5;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #7C8BA1;
+
+  --accent-primary: #C6A467;
+  --accent-primary-ink: #D8B97E;
+  --accent-on: #090C12;
+  --accent-secondary: #38BDF8;
+  --accent-secondary-on: #090C12;
+
+  --status-danger: #F43F5E;
+  --status-danger-bg: rgba(244, 63, 94, 0.12);
+  --status-danger-border: rgba(244, 63, 94, 0.36);
+  --status-success: #10B981;
+  --status-success-bg: rgba(16, 185, 129, 0.12);
+  --status-warning: #F59E0B;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+
+  /* Graph Visualization Tokens */
+  --graph-canvas: #10151F;
+  --graph-edge: #6E7B8F;
+  --graph-edge-arrow: #7E8BA0;
+  --graph-label: #E8EDF5;
+  --graph-label-halo: #10151F;
+  --graph-halo: #C6A467;
+  --graph-paradox-ring: #F59E0B;
+  --graph-provisional: #7C8BA1;
+  --mark-bg: rgba(198, 164, 103, 0.24);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-ink: var(--accent-primary-ink);
+  --color-accent-on: var(--accent-on);
+  --color-teal: var(--accent-secondary);
+  --color-teal-on: var(--accent-secondary-on);
+  --color-danger: var(--status-danger);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-graph-canvas: var(--graph-canvas);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.nt-drawer-glass {
+  background-color: var(--bg-drawer-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nt-backdrop {
+  background-color: var(--bg-backdrop);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.nt-highlight-mark {
+  background-color: var(--mark-bg);
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Smoky Midnight-Gunmetal Translucent HUD & Scrollbars (Zero backdrop-filter over active WebGL) */
+.nt-cosmic-glass {
+  background-color: rgba(14, 18, 26, 0.9);
+  border: 1px solid rgba(56, 232, 255, 0.28);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(226, 232, 240, 0.08);
+  color: #E2E8F0;
+}
+
+.nt-zenith-hud {
+  background-color: rgba(14, 18, 26, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(226, 232, 240, 0.07);
+  color: #E2E8F0;
+}
+
+.nt-cosmic-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 232, 255, 0.34) rgba(14, 18, 26, 0.45);
+}
+
+.nt-cosmic-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.nt-cosmic-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 18, 26, 0.4);
+  border-radius: 999px;
+}
+
+.nt-cosmic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 232, 255, 0.34);
+  border-radius: 999px;
+}
+
+.nt-cosmic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 232, 255, 0.58);
+}

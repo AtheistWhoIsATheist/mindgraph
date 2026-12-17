@@ -1,0 +1,6 @@
+{
+  "name": "Nihiltheos Ω — Philosophical Knowledge Graph",
+  "description": "Evidence-anchored philosophical knowledge graph builder combining deterministic span harvesting, typed assertions, structural graph analytics, and auditable provenance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
